@@ -75,14 +75,15 @@ Built by [@gigachad80](https://github.com/gigachad80) for X users. I'm on X to c
 ---
 
 ## 📌 Note
+> [!NOTE]
+> **Note:** Sometimes the main link is usually the last one in the list. If you don't see it, look for the site name.
 
-> **Note:** The main link is usually the last one in the list. If you don't see it, look for the site name.
-
+> [!TIP]
 > **Tip:** Using the X (Twitter) app? Open the link in your browser first (tap **⋮ → Open in browser**), then type `Unlock` in the address bar.
 
-### Which link is relevant?
-
-The popup lists every link it finds. Not all of them are relevant. Which one is the real link depends on the post. Match the list against the post and pick the link that fits what the post promised.
+> [!NOTE]
+> ### Which link is relevant? 
+>  The popup lists every link it finds. Not all of them are relevant. Which one is the real link depends on the post. Match the list against the post and pick the link that fits what the post promised.
 
 ---
 
@@ -95,14 +96,11 @@ The popup lists every link it finds. Not all of them are relevant. Which one is 
 * **Zero server, 100% private**: runs entirely inside your browser; nothing is sent anywhere.
 
 ---
-
-## Known Limitation: Server-loaded pages
-
-Some sites don't keep their content in the page at all. They load it from their own server only after you complete the gate. Example: **onlyprompts.site** fetches its prompts from its API (`/api/unlock`) after the 3 steps.
-
-On pages like this the unlocker can't reveal anything useful. The popup will show only a few links (the profile, the post link, maybe the site's preview image), and sometimes framework noise like `nextjs.org` or `react.dev`.
-
-If the popup shows no useful links, the page is loading its content from a server, and no browser bookmarklet can unlock it.
+> [!WARNING] 
+> ## Known Limitation: Server-loaded pages
+> Some sites don't keep their content in the page at all. They load it from their own server only after you complete the gate. Example: **onlyprompts.site** fetches its prompts from its API (`/api/unlock`) after > the 3 steps.
+> On pages like this the unlocker can't reveal anything useful. The popup will show only a few links (the profile, the post link, maybe the site's preview image), and sometimes framework noise like `nextjs.org` or `react.dev`.
+> If the popup shows no useful links, the page is loading its content from a server, and no browser bookmarklet can unlock it.
 
 ---
 
