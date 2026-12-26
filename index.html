@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Links Unlocker: Skip Follow & Step Gates</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #16181c;
+      --surface-hover: #1d1f23;
+      --border: #2f3336;
+      --text: #e7e9ea;
+      --muted: #71767b;
+      --x-blue: #1d9bf0;
+      --x-blue-hover: #1a8cd8;
+      --success: #00ba7c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .x-logo {
+      width: 22px;
+      height: 22px;
+      fill: #ffffff;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: rgba(29, 155, 240, 0.12);
+      color: var(--x-blue);
+      border: 1px solid rgba(29, 155, 240, 0.3);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 26px;
+    }
+
+    .action-panel {
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+    }
+
+    .panel-label {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .bm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--x-blue);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 13px 28px;
+      border-radius: 9999px;
+      text-decoration: none;
+      cursor: grab;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .bm-btn:hover {
+      background: var(--x-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .bm-btn:active { cursor: grabbing; }
+
+    .copy-btn {
+      margin-top: 14px;
+      width: 100%;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--surface-hover);
+      border-color: #536471;
+    }
+
+    .copy-btn.mobile-primary {
+      margin-top: 0;
+      background: var(--x-blue);
+      color: #ffffff;
+      border: none;
+      font-size: 0.98rem;
+      padding: 14px;
+    }
+
+    .copy-btn.mobile-primary:hover {
+      background: var(--x-blue-hover);
+    }
+
+    .toast {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--success);
+      font-weight: 600;
+      min-height: 20px;
+      text-align: center;
+    }
+
+    .guide {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .guide-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .guide ol {
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .guide li { margin-bottom: 8px; }
+
+    .guide code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #000000;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--x-blue);
+    }
+
+    .corner {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 112px;
+      height: 112px;
+      z-index: 2147483647;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 2px;
+      padding: 12px 14px;
+      background: linear-gradient(225deg, var(--x-blue), #0284c7);
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+      text-decoration: none;
+    }
+    .corner svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+      transform: rotate(45deg);
+    }
+    .corner span {
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      transform: rotate(45deg) translateX(-5px);
+      transform-origin: center;
+      margin-top: 4px;
+    }
+    .corner:hover { background: linear-gradient(225deg, var(--x-blue-hover), #0369a1); }
+    .footer-credit {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .footer-credit a { color: var(--x-blue); text-decoration: none; font-style: italic; }
+    .footer-credit a:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<a class="corner" href="https://github.com/gigachad80" target="_blank" rel="noopener" aria-label="gigachad80 on GitHub" title="gigachad80 on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>gigachad80</span></a>
+
+<div class="card">
+  <div class="header">
+    <div class="brand">
+      <svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+      </svg>
+      <span>Links Unlocker</span>
+    </div>
+    <div class="badge" id="device-badge">DETECTING...</div>
+  </div>
+
+  <h1>Bypass Follow Gates & Unlock Hidden Links</h1>
+  <p class="subtitle">Skip fake "Follow, Repost, or Step 1 of 5" walls on X-shared pages. Reveal hidden sections and extract every link in one click.</p>
+
+  <!-- Desktop View -->
+  <div id="desktop-ui" class="action-panel hidden">
+    <p class="panel-label">Drag the button below into your browser's <b>Bookmarks Bar</b>:</p>
+    <a id="bm-link" class="bm-btn" href="#">Unlock Links</a>
+    <button class="copy-btn" onclick="copyCode()">Copy Bookmarklet Code</button>
+  </div>
+
+  <!-- Mobile View -->
+  <div id="mobile-ui" class="action-panel hidden">
+    <p class="panel-label">Tap below to copy the unlocker script for your mobile browser:</p>
+    <button class="copy-btn mobile-primary" onclick="copyCode()">Copy Unlocker Script</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="guide" id="guide-box"></div>
+
+  <p class="footer-credit">we're here for the links, not the follow button. 🔗<br>no follow-spam in our following list, just a collection of useful links.<br>made by <a href="https://github.com/gigachad80" target="_blank" rel="noopener noreferrer">@gigachad80</a></p>
+</div>
+
+<script>
+  const bookmarkletScript = `javascript:(function(){
+    document.querySelectorAll('section, div, [id^="s"], [class*="step"], [class*="hidden"], [hidden]').forEach(el => {
+      const st = window.getComputedStyle(el);
+      if (el.classList.contains('hidden') || el.hasAttribute('hidden') || st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) < 0.05) {
+        el.classList.remove('hidden', 'd-none', 'hide');
+        el.removeAttribute('hidden');
+        el.style.setProperty('display', 'block', 'important');
+        el.style.setProperty('visibility', 'visible', 'important');
+        el.style.setProperty('opacity', '1', 'important');
+      }
+    });
+    document.querySelectorAll('button[disabled], input[disabled]').forEach(b => {
+      b.removeAttribute('disabled');
+      b.disabled = false;
+    });
+    const urls = [...document.querySelectorAll('a[href]')].filter(a => !a.getAttribute('href').startsWith('#')).map(a => a.href).filter(h => h.startsWith('http'));
+    const grab = t => (String(t || '').match(/https?:\\/\\/[^\\s"'<>\`)\\\\]+/g) || []).map(u => u.replace(/[.,;)\\\\]+$/, ''));
+    document.querySelectorAll('script:not([src])').forEach(s => grab(s.textContent).forEach(u => urls.push(u)));
+    const build = () => {
+    const links = [...new Set(urls)].filter(h => { if (h.includes('x.com/intent') || h.includes('twitter.com') || h.includes('yourhandle')) return false; try { const u = new URL(h); const host = u.hostname.toLowerCase(); if (!host.includes('.') || host === 'localhost' || host.endsWith('.local')) return false; if (['nextjs.org','react.dev','vercel.live','cloudflareinsights.com','w3.org','schema.org','fonts.googleapis.com','fonts.gstatic.com'].some(d => host === d || host.endsWith('.' + d))) return false; if ((host === 'x.com' || host === 'twitter.com') && (u.pathname === '/' || u.pathname === '')) return false; if (u.pathname.includes('/username/') || /\\/status\\/?$/.test(u.pathname)) return false; } catch(e) { return false; } return true; });
+    const oldBox = document.getElementById('x-unlocker-modal');
+    if (oldBox) oldBox.remove();
+    const box = document.createElement('div');
+    box.id = 'x-unlocker-modal';
+    box.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:2147483647;background:#000000;color:#e7e9ea;border:1px solid #2f3336;border-radius:16px;padding:16px;width:330px;max-height:65vh;overflow-y:auto;font-family:-apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 20px 45px rgba(0,0,0,0.9);font-size:13px;';
+    box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><strong style="color:#ffffff;font-size:14px;">𝕏 Unlocked (' + links.length + ' Links)</strong><button onclick="this.parentElement.parentElement.remove()" style="background:none;border:none;color:#71767b;font-size:16px;cursor:pointer;">✕</button></div>' +
+      '<button id="x-copy-all" style="width:100%;padding:9px;margin-bottom:12px;background:#1d9bf0;color:#ffffff;border:none;border-radius:9999px;font-weight:700;cursor:pointer;">Copy All Links</button>' +
+      '<button id="x-dl-all" style="width:100%;padding:9px;margin-bottom:12px;background:#16181c;color:#e7e9ea;border:1px solid #2f3336;border-radius:9999px;font-weight:700;cursor:pointer;">Download .txt</button>' +
+      '<div style="display:flex;flex-direction:column;gap:6px;">' + links.map(l => '<a href="'+l+'" target="_blank" rel="noopener" style="color:#1d9bf0;text-decoration:none;word-break:break-all;padding:6px 8px;background:#16181c;border:1px solid #2f3336;border-radius:8px;">'+l+'</a>').join('') + '</div>';
+    document.body.appendChild(box);
+    document.getElementById('x-copy-all').onclick = () => {
+      navigator.clipboard.writeText(links.join('\\n'));
+      document.getElementById('x-copy-all').textContent = '✓ Copied ' + links.length + ' Links';
+      document.getElementById('x-copy-all').style.background = '#00ba7c';
+    };
+    document.getElementById('x-dl-all').onclick = () => {
+      const blob = new Blob([links.join('\\n')], {type:'text/plain'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'unlocked-links.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      document.getElementById('x-dl-all').textContent = '✓ Downloaded';
+    };
+    };
+    const srcs = [...document.querySelectorAll('script[src]')].map(s => s.src).filter(Boolean);
+    Promise.race([
+      Promise.all(srcs.map(u => fetch(u).then(r => r.ok ? r.text() : '').then(t => grab(t).forEach(x => urls.push(x))).catch(() => {}))),
+      new Promise(r => setTimeout(r, 4000))
+    ]).then(build);
+  })();`.replace(/\s+/g, ' ');
+
+  document.getElementById('bm-link').href = bookmarkletScript;
+
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const badge = document.getElementById('device-badge');
+  const guide = document.getElementById('guide-box');
+
+  if (isMobile) {
+    badge.textContent = "MOBILE";
+    document.getElementById('mobile-ui').classList.remove('hidden');
+    guide.innerHTML = `
+      <div class="guide-title">One-Time Mobile Setup</div>
+      <ol>
+        <li>Tap <b>Copy Unlocker Script</b> above. (Tip: clear old clipboard items first: keyboard → clipboard icon → Clear all, so the new copy is easy to find.)</li>
+        <li>Open your browser menu (<code>⋮</code>) and tap the <b>star ⭐</b> in its top row to bookmark this page. Don't create a folder. Save the bookmark itself in <b>Mobile bookmarks</b>.</li>
+        <li>Open <b>Bookmarks → Mobile bookmarks</b>, tap <b>Edit</b> on the saved bookmark, rename it to <code>Unlock</code>, and replace the URL with the copied script.</li>
+        <li>On any locked page, tap the top address bar, type <code>Unlock</code>, and select the bookmark suggestion. The main link is often at the end of the list. If you don't see it, look for the site name.</li>
+      </ol>`;
+  } else {
+    badge.textContent = "DESKTOP";
+    document.getElementById('desktop-ui').classList.remove('hidden');
+    guide.innerHTML = `
+      <div class="guide-title">One-Time Desktop Setup</div>
+      <ol>
+        <li>Press <code>Ctrl + Shift + B</code> (Mac: <code>Cmd + Shift + B</code>) to show your Bookmarks Bar.</li>
+        <li>Drag the blue <b>Unlock Links</b> button onto your Bookmarks Bar.</li>
+        <li>Click <b>Unlock Links</b> whenever you visit a locked page to reveal all hidden URLs.</li>
+      </ol>`;
+  }
+
+  function copyCode() {
+    navigator.clipboard.writeText(bookmarkletScript).then(() => {
+      const toast = document.getElementById('toast');
+      toast.textContent = "✓ Script copied to clipboard. Paste it into a bookmark URL.";
+      setTimeout(() => { toast.textContent = ""; }, 4000);
+    });
+  }
+</script>
+
+</body>
+</html>
