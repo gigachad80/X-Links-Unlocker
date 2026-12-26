@@ -1,6 +1,6 @@
 # 𝕏 Links Unlocker
 
-<a href="https://github.com/gigachad80"><img align="right" src="https://img.shields.io/badge/%40gigachad80-181717?style=flat-square&logo=github&logoColor=white" alt="gigachad80 on GitHub" /></a>
+
 
 **Skip fake "Follow, Repost, or Step 1 of 5" walls on X-shared pages. Reveal hidden sections, scan inline scripts, and extract every link in one click.**
 
