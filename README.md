@@ -10,8 +10,8 @@ Many resource links shared on X (formerly Twitter) hide their downloads behind m
 
 ## 💡 Why I Built This
 
-Built by [@gigachad80](https://github.com/gigachad80) for X users. I'm on X to collect useful links & resources, not to bloat my following list with random creators.
-Contact me @pookielinuxuser@tutamail.com or open a PR / issue . 
+- Built by [@gigachad80](https://github.com/gigachad80) for X users. I'm on X to collect useful links & resources, not to bloat my following list with random creators.
+- Contact me @pookielinuxuser@tutamail.com or open a PR / issue . 
 
 ---
 
